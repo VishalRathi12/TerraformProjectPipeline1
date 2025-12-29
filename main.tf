@@ -1,18 +1,6 @@
-terraform {
-  required_providers {
-    azurerm = {
-      source  = "hashicorp/azurerm"
-      version = "~> 3.0"
-    }
-  }
-}
-
-provider "azurerm" {
-  features {}
-}
-
-resource "azurerm_resource_group" "rg1" {
-  name     = "rg-terraform-basic"
-  location = "Central India"
+module "rg" {
+  source = "./modules/rg"
+  rg_name = "dev-rg"
+  location = "eastus"
 }
 
