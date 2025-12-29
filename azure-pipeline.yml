@@ -1,0 +1,28 @@
+---
+trigger:
+  - main
+
+pool:
+  name: Default   # your Mac agent
+
+steps:
+- script: |
+    echo "Terraform version:"
+    terraform -version
+  displayName: "Check Terraform"
+
+- script: |
+    echo "Terraform INIT"
+    terraform init
+  displayName: "Terraform Init"
+
+- script: |
+    echo "Terraform PLAN"
+    terraform plan
+  displayName: "Terraform Plan"
+
+- script: |
+    echo "Terraform APPLY"
+    terraform apply -auto-approve
+  displayName: "Terraform Apply"
+
